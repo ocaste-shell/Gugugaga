@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BITECRUZZ — camilan lezat yang bikin nagih. Renyah di luar, lembut di dalam.">
+  <title>BITECRUZZ — Camilan Lezat yang Bikin Nagih!</title>
+  <style>
+    :root {
+      --yellow: #ffc914;
+      --yellow-soft: #fff4c7;
+      --brown: #421b0d;
+      --ink: #171412;
+      --cream: #fffdf5;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--brown);
+      background: var(--cream);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1100px, 90%); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,253,245,.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(66,27,13,.1);
+    }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; letter-spacing: .5px; font-size: 1.2rem; }
+    .brand img { width: 48px; height: 48px; object-fit: contain; border-radius: 50%; }
+    .navlinks { display: flex; gap: 24px; font-weight: 700; font-size: .95rem; }
+    .navlinks a:hover { color: #b97800; }
+    .hero {
+      overflow: hidden; position: relative;
+      background: radial-gradient(circle at 85% 15%, #ffe37a 0 12%, transparent 12.5%), var(--yellow);
+      padding: 68px 0 76px;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 36px; }
+    .eyebrow { text-transform: uppercase; font-weight: 900; letter-spacing: 2px; font-size: .82rem; }
+    h1 { font-size: clamp(3rem, 7vw, 5.8rem); line-height: .98; margin: 14px 0 18px; color: var(--brown); letter-spacing: -3px; }
+    h1 span { color: #fffdf5; text-shadow: 3px 4px 0 var(--brown); }
+    .hero p { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 470px; margin: 0 0 28px; font-weight: 700; }
+    .button {
+      display: inline-block; background: var(--brown); color: white; padding: 13px 22px;
+      border-radius: 999px; font-weight: 800; box-shadow: 0 5px 0 rgba(66,27,13,.2);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 7px 0 rgba(66,27,13,.2); }
+    .hero-art { position: relative; }
+    .hero-art img { display: block; width: 100%; border-radius: 28px; box-shadow: 0 18px 40px rgba(66,27,13,.16); }
+    section { padding: 76px 0; }
+    .section-label { color: #a56500; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; margin: 8px 0 16px; color: var(--brown); }
+    .intro { max-width: 680px; font-size: 1.08rem; }
+    .about-grid { display: grid; grid-template-columns: 180px 1fr; gap: 32px; align-items: center; }
+    .logo-card { background: white; border: 1px solid #f1df9c; border-radius: 24px; padding: 18px; }
+    .logo-card img { display: block; width: 100%; border-radius: 50%; }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 25px; }
+    .fact { background: var(--yellow-soft); border-left: 5px solid var(--yellow); border-radius: 12px; padding: 16px; }
+    .fact strong { display: block; font-size: 1rem; margin-bottom: 3px; }
+    .product { background: #fff6d6; }
+    .product-card { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; align-items: center; background: white; border: 1px solid #f2d45e; border-radius: 28px; padding: 24px; margin-top: 28px; }
+    .product-card img { width: 100%; display: block; border-radius: 18px; }
+    .price { display: inline-block; background: var(--yellow); color: var(--brown); padding: 10px 18px; border-radius: 12px; font-weight: 900; font-size: 1.35rem; margin: 10px 0 15px; }
+    .small { font-size: .9rem; opacity: .82; }
+    .features { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .features span { background: var(--yellow-soft); padding: 8px 12px; border-radius: 999px; font-size: .9rem; font-weight: 800; }
+    .closing { background: var(--brown); color: white; text-align: center; padding: 60px 0; }
+    .closing h2 { color: var(--yellow); }
+    .closing p { max-width: 600px; margin: 0 auto 22px; }
+    .closing .button { background: var(--yellow); color: var(--brown); box-shadow: none; }
+    footer { padding: 22px 0; text-align: center; font-size: .88rem; background: #21100a; color: #f9e9bf; }
+    @media (max-width: 760px) {
+      nav { flex-direction: column; justify-content: center; padding: 12px 0; gap: 8px; }
+      .navlinks { gap: 17px; font-size: .88rem; }
+      .hero { padding: 48px 0; }
+      .hero-grid, .product-card { grid-template-columns: 1fr; }
+      .hero-art { max-width: 560px; margin: auto; }
+      .about-grid { grid-template-columns: 1fr; }
+      .logo-card { width: 150px; }
+      .facts { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">
+        <img src="assets/bitecruzz-logo.jpg" alt="Logo BITECRUZZ">
+        <span>BITECRUZZ</span>
+      </a>
+      <div class="navlinks">
+        <a href="#about">Tentang Kami</a>
+        <a href="#produk">Produk</a>
+        <a href="#kontak">Info</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">BITECRUZZ Food IND CO.</div>
+          <h1>Camilan <span>Lezat</span><br>yang Bikin Nagih!</h1>
+          <p>Renyah di luar, lembut di dalam. Temukan sensasi gurih dan cheesy dalam setiap gigitan!</p>
+          <a class="button" href="#produk">Lihat Produk Kami ↓</a>
+        </div>
+        <div class="hero-art">
+          <img src="assets/chicken-cheese-ball.png" alt="Promosi Chicken Cheese Ball BITECRUZZ">
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="about-grid">
+          <div class="logo-card"><img src="assets/bitecruzz-logo.jpg" alt="Logo BITECRUZZ"></div>
+          <div>
+            <div class="section-label">About Us</div>
+            <h2>Kenalan dengan BITECRUZZ</h2>
+            <p class="intro">BITECRUZZ adalah brand camilan dengan karakter ceria, modern, dan mudah diingat. Kami menghadirkan snack praktis dengan rasa menarik untuk menemani waktu santai dan aktivitas sehari-hari.</p>
+            <p class="intro">Dengan semangat <strong>crispy, cheesy, dynamic</strong>, BITECRUZZ ingin memberikan pengalaman ngemil yang seru dan bikin nagih.</p>
+          </div>
+        </div>
+        <div class="facts">
+          <div class="fact"><strong>Karakter Brand</strong>Ceria, modern, berani, dan mudah diingat.</div>
+          <div class="fact"><strong>Target Konsumen</strong>Pelajar dan pencinta camilan praktis.</div>
+          <div class="fact"><strong>Ciri Khas</strong>Renyah di luar dengan rasa yang lezat.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="product" id="produk">
+      <div class="wrap">
+        <div class="section-label">Our Product</div>
+        <h2>Chicken Cheese Ball</h2>
+        <p class="intro">Bola ayam berbumbu dengan isian keju yang gurih. Bagian luarnya renyah, sementara bagian dalamnya lembut dan cheesy.</p>
+        <div class="product-card">
+          <img src="assets/chicken-cheese-ball.png" alt="Chicken Cheese Ball dengan isian keju meleleh">
+          <div>
+            <div class="section-label">Signature Snack</div>
+            <h2>Gurih, Renyah, Cheesy!</h2>
+            <p>Perpaduan ayam pilihan dan keju yang memberikan kejutan di setiap gigitan. Cocok dinikmati sebagai camilan kapan saja.</p>
+            <div class="price">Rp5.000 / pcs</div>
+            <p class="small">Harga per satu buah (pcs).</p>
+            <div class="features">
+              <span>Ayam pilihan</span>
+              <span>Keju melimpah</span>
+              <span>Renyah di luar</span>
+              <span>Lezat banget</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="closing">
+      <div class="wrap">
+        <div class="section-label">BITECRUZZ</div>
+        <h2>Yuk, Coba Sekarang!</h2>
+        <p>Rasakan camilan lezat yang bikin nagih bersama BITECRUZZ. Satu gigitan, penuh sensasi!</p>
+        <a class="button" href="#home">Kembali ke Atas ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 BITECRUZZ Food IND CO. • Camilan lezat yang bikin nagih!</footer>
+</body>
+</html>
